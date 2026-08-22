@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ArrowLeft, ArrowRight, Check, Clock3, MapPin, Route as RouteIcon, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, X } from 'lucide-react';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -14,17 +14,14 @@ type RequestStep = 'request' | 'phone' | 'price' | 'success';
 
 const modeContent: Record<RequestMode, {
   label: string;
-  eyebrow: string;
   description: string;
 }> = {
   now: {
     label: 'Hemen UĞRA',
-    eyebrow: 'Beklemeden halledelim',
     description: 'Aklındaki işi anlat. Yakınındaki uygun kişiyle hemen eşleştirelim.',
   },
   'on-the-way': {
     label: 'Geçerken UĞRA',
-    eyebrow: 'Yol üstünde halledelim',
     description: 'Birinin rotasına eklenebilecek işi tarif et, zamanını iyi kullanalım.',
   },
 };
@@ -44,11 +41,9 @@ function BrandLockup() {
 
 function ChoiceCard({
   mode,
-  icon,
   onSelect,
 }: {
   mode: RequestMode;
-  icon: ReactNode;
   onSelect: (mode: RequestMode) => void;
 }) {
   const content = modeContent[mode];
@@ -63,15 +58,9 @@ function ChoiceCard({
     >
       <span className="absolute -right-12 -top-14 h-36 w-36 rounded-full bg-accent/60 transition-transform duration-700 group-hover:scale-[1.7]" aria-hidden="true" />
       <span className="relative flex items-start justify-between">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-foreground text-background transition-colors duration-500 group-hover:bg-primary">
-          {icon}
-        </span>
         <ArrowRight className="mt-1 h-5 w-5 text-foreground/40 transition-all duration-500 group-hover:translate-x-1 group-hover:text-primary" strokeWidth={1.8} />
       </span>
       <span className="relative">
-        <span className="mb-2 block font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
-          {content.eyebrow}
-        </span>
         <span className="block font-serif text-[2rem] leading-none tracking-[-0.03em] text-foreground sm:text-[2.2rem]">
           {content.label}
         </span>
@@ -361,8 +350,8 @@ function Home() {
               <span className="font-mono text-[10px] text-muted-foreground/60">01 — 02</span>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
-              <ChoiceCard mode="now" icon={<Clock3 className="h-5 w-5" strokeWidth={1.7} />} onSelect={setActiveMode} />
-              <ChoiceCard mode="on-the-way" icon={<RouteIcon className="h-5 w-5" strokeWidth={1.7} />} onSelect={setActiveMode} />
+              <ChoiceCard mode="now" onSelect={setActiveMode} />
+              <ChoiceCard mode="on-the-way" onSelect={setActiveMode} />
             </div>
           </div>
         </section>
