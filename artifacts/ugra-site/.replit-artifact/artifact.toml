@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "UĞRA."
+description = "A premium mobile-first service request website where customers choose between Hemen UĞRA and Geçerken UĞRA, describe their need, add a phone number, and submit an offer."
+version = "1.0.0"
+id = "artifacts/ugra-site"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20929
+
+[services.development]
+run = "pnpm --filter @workspace/ugra-site run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ugra-site", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/ugra-site/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20929"
+BASE_PATH = "/"
