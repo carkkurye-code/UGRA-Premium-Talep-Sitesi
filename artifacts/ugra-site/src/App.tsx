@@ -31,11 +31,13 @@ const modeContent: Record<RequestMode, {
 
 function BrandLockup() {
   return (
-    <div className="inline-flex items-center gap-2 rounded-full bg-secondary px-3.5 py-2" data-testid="brand-lockup">
-      <span className="relative font-sans text-[1.35rem] font-extrabold tracking-[-0.08em] text-secondary-foreground">
+    <div className="inline-flex flex-col items-start" data-testid="brand-lockup">
+      <span className="relative font-sans text-[1.35rem] font-extrabold tracking-[-0.08em] text-foreground">
         UĞRA<span className="ml-[2px] text-primary">.</span>
       </span>
-      <span className="mt-0.5 h-2 w-2 rounded-full bg-secondary-foreground" aria-hidden="true" />
+      <span className="mt-1 font-mono text-[8px] font-medium tracking-[0.16em] text-muted-foreground">
+        ŞEHİR İÇİ ZAMAN ASİSTANINIZ
+      </span>
     </div>
   );
 }
@@ -329,12 +331,8 @@ function Home() {
       <div className="pointer-events-none absolute left-[-90px] top-[18%] h-56 w-56 rounded-full bg-primary/10 blur-3xl sm:left-[-30px]" aria-hidden="true" />
       <div className="pointer-events-none absolute bottom-[-90px] right-[-70px] h-72 w-72 rounded-full bg-accent/40 blur-3xl" aria-hidden="true" />
       <div className="mx-auto flex min-h-[100dvh] w-full max-w-[1280px] flex-col px-5 pb-6 sm:px-8 lg:px-12">
-        <header className="animate-rise-in flex items-center justify-between pb-4 pt-6 sm:pb-8 sm:pt-8">
+        <header className="animate-rise-in flex items-center pb-4 pt-6 sm:pb-8 sm:pt-8">
           <BrandLockup />
-          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground" data-testid="status-availability">
-            <span className="animate-pulse-dot h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-            Şimdi açık
-          </div>
         </header>
 
         <section className="flex flex-1 flex-col justify-center pb-10 pt-12 sm:pb-16 sm:pt-14 lg:pt-8">
@@ -369,10 +367,6 @@ function Home() {
           </div>
         </section>
 
-        <footer className="flex items-center justify-between border-t border-foreground/10 py-5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground sm:py-6">
-          <span data-testid="text-footer-city">İstanbul ve çevresi</span>
-          <span data-testid="text-footer-note">İnsan eliyle, özenle</span>
-        </footer>
       </div>
 
       {activeMode && <RequestFlow mode={activeMode} onClose={() => setActiveMode(null)} />}
